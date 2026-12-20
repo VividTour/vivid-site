@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<!-- @include head -->
+<title>Kontak &amp; Konsultasi Gratis | Vivid</title>
+<meta name="description" content="Ceritakan kebutuhan Anda: AI Solutions, tur 360° dan konten, atau website. Balasan via WhatsApp.">
+<link rel="canonical" href="https://vivid.my.id/kontak/">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<!-- @include nav.id -->
+
+<main id="main">
+  <section class="hero" style="min-height:auto;padding-bottom:6rem">
+    <div class="hero-canvas" data-scene="field" data-eager aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="case" style="align-items:start">
+        <div>
+          <span class="eyebrow">Kontak</span>
+          <h1 data-split style="font-size:clamp(2.8rem,6vw,5.4rem)">Mari <span class="grad">ngobrol.</span></h1>
+          <p class="lead" style="margin-top:1.5rem">Isi formulir singkat ini. Pesan Anda akan terbuka di WhatsApp, siap dikirim. Konsultasi pertama gratis dan tanpa kewajiban.</p>
+          <div class="grid" style="margin-top:3rem;gap:1.5rem">
+            <div><div class="small muted">WhatsApp</div><a href="https://wa.me/6285334260914" target="_blank" rel="noopener" style="font-family:var(--font-head);font-size:1.5rem;text-decoration:none">+62 853-3426-0914</a></div>
+            <div><div class="small muted">Email</div><a href="mailto:hello@vivid.my.id" style="font-family:var(--font-head);font-size:1.5rem;text-decoration:none">hello@vivid.my.id</a></div>
+            <div><div class="small muted">Area</div><p style="color:var(--text)">Surabaya, Jawa Timur, dan seluruh Indonesia (AI Solutions bisa jarak jauh)</p></div>
+          </div>
+        </div>
+        <form class="card form reveal" id="contact-form" style="padding:2.2rem">
+          <fieldset>
+            <legend>Saya tertarik dengan</legend>
+            <div class="choice">
+              <label><input type="radio" name="layanan" value="AI Solutions" checked><span>AI Solutions</span></label>
+              <label><input type="radio" name="layanan" value="360° &amp; Konten"><span>360° &amp; Konten</span></label>
+              <label><input type="radio" name="layanan" value="Website"><span>Website</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <label>Nama<input name="nama" autocomplete="name" required></label>
+            <label>Kota<input name="kota" autocomplete="address-level2"></label>
+          </div>
+          <label>Bisnis / perusahaan<input name="bisnis" autocomplete="organization"></label>
+          <label>Ceritakan kebutuhannya<textarea name="pesan" placeholder="Contoh: laporan 3 outlet masih direkap manual di Excel tiap minggu, atau: saya punya 2 rumah kosong di Surabaya Barat untuk dijual." required></textarea></label>
+          <button class="btn btn-primary" type="submit">Kirim lewat WhatsApp <span class="arr">→</span></button>
+          <p class="small muted">Data formulir tidak disimpan di server. Pesan langsung terbuka di aplikasi WhatsApp Anda.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @include footer.id -->
+</body>
+</html>

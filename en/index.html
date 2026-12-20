@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- @include head -->
+<title>AI Solutions Engineer — Hospitality operations into working systems | Vivid</title>
+<meta name="description" content="Case studies: centralized reporting and paperless procurement on ERPNext, karaoke migration off a costly vendor, and legacy hotel hardware connected through Cloudflare Tunnel. Built with AI coding agents.">
+<meta property="og:title" content="AI Solutions Engineer — portfolio">
+<meta property="og:description" content="I turn hospitality operations into working systems, built with AI coding agents.">
+<link rel="canonical" href="https://vivid.my.id/en/">
+<link rel="alternate" hreflang="id" href="https://vivid.my.id/ai/">
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<!-- @include nav.en -->
+
+<main id="main">
+  <section class="hero page-hero">
+    <div class="hero-canvas" data-scene="morph" data-shape="1" data-eager aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-badges">
+        <span class="chip"><b></b> Open to remote roles</span>
+        <span class="chip">Indonesia · UTC+7</span>
+      </div>
+      <span class="eyebrow ai">AI Solutions Engineer</span>
+      <h1 data-split style="max-width:13ch">Operations in. <span class="grad-ai">Working systems</span> out.</h1>
+      <div class="hero-meta">
+        <div>
+          <p class="lead">I build the systems hospitality businesses actually run on, using AI coding agents to go from problem to production fast. Hotels, karaoke, F&amp;B, a waterpark and a theme park opening in 2026.</p>
+          <div class="btn-row" style="margin-top:2.2rem">
+            <a class="btn btn-ai" href="#work">See case studies <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <div class="scroll-hint"><i></i>Scroll</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" aria-labelledby="sum-h">
+    <div class="wrap">
+      <h2 id="sum-h" class="sr-only">Summary</h2>
+      <div class="stats" data-stagger>
+        <div class="stat"><b>2d → 1h</b><span>time to an approve-or-revise answer on a purchase request</span></div>
+        <div class="stat"><b data-count="95">95</b><span>karaoke rooms in 4 venues on a staged migration plan</span></div>
+        <div class="stat"><b data-count="0">0</b><span>public IPs or open ports at any business unit</span></div>
+        <div class="stat"><b>Win 7 → 11</b><span>legacy front-desk PCs supported by the same agent</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow ai">Case studies · Pancoran Group</span>
+        <h2 id="work-h" data-split>Problem, options, decision, result.</h2>
+        <p class="reveal">Every screen here uses sample data. No guest names, transaction amounts or internal infrastructure are shown.</p>
+      </div>
+
+      <article class="case">
+        <div class="sticky">
+          <div class="meta"><span class="tag ai">ERPNext</span><span class="tag ai">Cloudflare Tunnel</span><span class="tag ai">Self-hosted</span></div>
+          <h3>One source of truth and paperless procurement</h3>
+          <p><strong style="color:var(--text)">Problem.</strong> Each unit had its own POS and its own way of reporting. IT pulled data by hand every month, and purchase requests moved on paper and chat with no visibility of where they were stuck.</p>
+          <dl>
+            <div><dt>Options considered</dt><dd><p>Excel per unit (the manual baseline), Power BI (reports couldn't be shared with top management), Metabase (better sharing, data still scattered, procurement unsolved). <strong style="color:var(--text)">Chosen: ERPNext, self-hosted</strong> — reporting and procurement in one place, on our own server, no per-user licence.</p></dd></div>
+            <div><dt>What I built</dt><dd>
+              <ul class="ticks">
+                <li>A unit agent that pushes each day's transactions on the business's own clock: karaoke at 02:00, hotels at 07:00</li>
+                <li>A procurement app with 4 approval levels, sign-in limited to the company email domain</li>
+                <li>Stock opname, in-app request approval, front-office-to-kitchen order sync</li>
+                <li>A standardized item master across hotels, karaoke and F&amp;B</li>
+              </ul>
+            </dd></div>
+            <div><dt>Live at</dt><dd><p>Hotel Pancoran, Karaoke Ashika Pancoran, Karaoke Grand Royal.</p></dd></div>
+          </dl>
+          <div class="result-box"><b>~2 days → ~1 hour</b><p>for a requester to learn whether a request is approved or needs revision. Monthly manual data pulls are gone.</p></div>
+        </div>
+        <div>
+          <div class="mock reveal">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="url">procurement · sample</span></div>
+            <div class="mock-body">
+              <div class="req-head"><h4>Request #PR-0000 · Housekeeping supplies</h4><span class="badge wait">Pending</span></div>
+              <p class="req-sub">Unit: Hotel (sample) · 6 items · raised by unit head</p>
+              <ol class="steps">
+                <li class="done"><span class="dot">✓</span><span>Unit head</span><small>approved</small></li>
+                <li class="done"><span class="dot">✓</span><span>Department head</span><small>approved</small></li>
+                <li class="now"><span class="dot">3</span><span>Operations manager</span><small>reviewing</small></li>
+                <li><span class="dot">4</span><span>General manager</span><small>next</small></li>
+                <li><span class="dot">⌂</span><span>Warehouse stock check</span><small>PO if out of stock</small></li>
+              </ol>
+              <div class="req-actions"><span class="a">Approve</span><span class="r">Return for revision</span><span>Reject</span></div>
+            </div>
+            <div class="mock-note">Illustration with sample data</div>
+          </div>
+          <p class="small muted reveal" style="margin-top:1rem">Why three buttons, not two? Without "return for revision", a request with one wrong quantity gets rejected, the requester starts over, and the history is lost.</p>
+        </div>
+      </article>
+
+      <article class="case flip">
+        <div class="sticky">
+          <div class="meta"><span class="tag ai">Debian 13</span><span class="tag ai">QR control</span><span class="tag ai">Change management</span></div>
+          <h3>Moving 4 karaoke venues off a costly vendor</h3>
+          <p><strong style="color:var(--text)">Context.</strong> 95 rooms across Grand Royal (32), Ashika Pancoran (27), Gumukmas (26) and Besuki (10). Room PCs are Core i3 gen 2 with 4 GB RAM, many on Windows 7.</p>
+          <p style="margin-top:0.8rem"><strong style="color:var(--text)">Problem.</strong> Monthly vendor repair visits, malware bundled with the old player, and keyboards breaking in dark rooms full of drinks.</p>
+          <dl>
+            <div><dt>Decision</dt><dd><p>Debian 13 minimal on the existing hardware (lighter than Ubuntu on 4 GB), a central song server, and QR control from guests' own phones. The player service starts with the cashier app; staff never see a command line.</p></dd></div>
+            <div><dt>Rollout</dt><dd><p>Staged so no venue closes for a single night. The new cashier app can operate the old system during the transition.</p></dd></div>
+          </dl>
+        </div>
+        <div class="table-wrap reveal">
+          <table class="table">
+            <thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+            <tbody>
+              <tr><td>Room PC OS</td><td>Windows 7, frequent malware</td><td class="after">Debian 13 minimal, same hardware</td></tr>
+              <tr><td>Song selection</td><td>Keyboard and mouse in the room</td><td class="after">QR code, guest's own phone</td></tr>
+              <tr><td>Song library</td><td>Stored per venue</td><td class="after">Central song server</td></tr>
+              <tr><td>Remote access</td><td>None</td><td class="after">Cloudflare Tunnel</td></tr>
+              <tr><td>Startup</td><td>Manual steps by staff</td><td class="after">Starts with the cashier app</td></tr>
+              <tr><td>Support</td><td>Vendor visit every month</td><td class="after">In-house</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="grid g2" style="margin-top:6rem" data-stagger>
+        <article class="card ai-card"><span class="num">Pancoran Waterpark</span><h3>QR-based POS and automated shift closing</h3><p>Closed cash leakage with a QR-based POS and automated shift-closing reports.</p></article>
+        <article class="card ai-card"><span class="num">pancorangroup.com</span><h3>Group website with a CMS and CI/CD</h3><p>Marketing edits the site on its own; every change ships automatically.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="architecture" aria-labelledby="arch-h">
+    <div class="wrap">
+      <div class="split-head">
+        <div>
+          <span class="eyebrow ai">Technical highlight · UnitAgent</span>
+          <h2 id="arch-h" data-split>Legacy hardware, cloud server, zero open ports.</h2>
+        </div>
+        <p class="reveal">A small Windows agent at each front desk links key-card encoders and receipt printers to the central server. It calls out; the server never calls in. Drag the model to explore.</p>
+      </div>
+      <div class="reveal">
+        <div class="stage tall" data-scene="network" role="img" aria-label="3D model: six business units connected to a central server through an encrypted tunnel. Daily reports flow up, device jobs flow down."></div>
+        <div class="stage-ui" style="position:relative;left:0;right:0;bottom:0;margin-top:1rem">
+          <div class="seg" role="group" aria-label="Show flow">
+            <button type="button" data-flow="all" aria-pressed="true">All flows</button>
+            <button type="button" data-flow="up" aria-pressed="false">Daily reports</button>
+            <button type="button" data-flow="down" aria-pressed="false">Device jobs</button>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i>Reports from units</span>
+            <span><i style="background:var(--ai)"></i>Jobs: print, encode key card</span>
+            <span><i style="background:transparent;border:1px solid var(--accent)"></i>Encrypted tunnel</span>
+          </div>
+        </div>
+      </div>
+      <div class="table-wrap reveal" style="margin-top:3rem">
+        <table class="table">
+          <thead><tr><th>Decision</th><th>What it solves</th></tr></thead>
+          <tbody>
+            <tr><td>Agent long-polls the server</td><td>No public IP or open ports at the unit; works through a Cloudflare Tunnel</td></tr>
+            <tr><td>Targets .NET Framework 4.5.2</td><td>Runs on Windows 10/11 and Windows 7 SP1 without a .NET 4.8 install that often fails on Windows 7</td></tr>
+            <tr><td>One-time pairing code, valid 1 hour</td><td>No token is ever copied by hand; re-registering revokes the old token</td></tr>
+            <tr><td>Key-card sequence sync with the offline CardLock app</td><td>Doors stop rejecting valid cards; the newest number per room wins on both sides</td></tr>
+            <tr><td>Writes to CardLock.mdb only while CardLock.exe is closed, daily backup kept 7 days</td><td>The legacy database is never corrupted by two writers</td></tr>
+            <tr><td>Automatic fallback</td><td>A hotel with no active agent keeps using the encoder on the API machine</td></tr>
+            <tr><td>Status on the cashier screen</td><td>"Agent offline" tells staff what's wrong without calling IT</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="reveal" style="margin-top:2rem;max-width:760px">The hard part was not the code. It was making new software coexist safely with legacy hardware and a legacy database the business still depends on.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="case" style="align-items:center">
+        <div>
+          <span class="eyebrow ai">How I work with AI</span>
+          <h2 id="how-h" data-split>The agent writes the code. I decide what to build.</h2>
+          <p class="reveal" style="margin-top:1.4rem">I start from the business problem, compare options and their trade-offs, build with AI coding agents (Claude Code, Codex, Antigravity), and stay until cashiers, finance and managers actually use it.</p>
+          <div class="tags reveal"><span class="tag ai">ERPNext / Frappe</span><span class="tag ai">Cloudflare Tunnel &amp; Access</span><span class="tag ai">Linux / Debian</span><span class="tag ai">.NET Framework</span><span class="tag ai">Web apps</span><span class="tag ai">CI/CD</span><span class="tag ai">POS integration</span></div>
+        </div>
+        <div class="grid g2" data-stagger>
+          <div class="card ai-card"><h4 style="margin-bottom:0.8rem">What I decide</h4><ul class="ticks"><li>What the business actually needs, after talking to the people who use it</li><li>Architecture: what runs where, what happens when the internet drops</li><li>Who can approve and see what</li><li>When data syncs, based on when each business closes</li></ul></div>
+          <div class="card ai-card"><h4 style="margin-bottom:0.8rem">What agents do</h4><ul class="ticks"><li>Write the code, fast</li><li>Explain it when I ask</li></ul><h4 style="margin:1.4rem 0 0.8rem">Before go-live</h4><ul class="ticks"><li>Tested with the staff who will use it, on the real hardware</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="cta reveal">
+        <span class="eyebrow ai">Open to remote roles</span>
+        <h2 id="contact-h">AI solutions &amp; implementation, especially in hospitality, retail and SMB operations.</h2>
+        <p>Happy to walk through any of these systems in a call.</p>
+        <div class="btn-row">
+          <a class="btn btn-ai" href="https://www.linkedin.com/in/GANTI-USERNAME" target="_blank" rel="noopener">LinkedIn <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href="mailto:hello@vivid.my.id">hello@vivid.my.id</a>
+          <a class="btn btn-ghost" href="https://wa.me/6285334260914" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- @include footer.en -->
+</body>
+</html>

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PAL'S Carwash & Cafe — Virtual Tour & Experience</title>
+  <meta name="description"
+    content="Jelajahi kenyamanan PAL'S Carwash & Cafe melalui Virtual Tour 360 derajat. Cuci mobil premium sambil bersantai di cafe.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --ink: #0e0e0e;
+      --ink-2: #3a3a3a;
+      --ink-3: #888;
+      --paper: #f7f5f0;
+      --white: #ffffff;
+      --accent: #e8500a;
+      --accent-lt: rgba(232, 80, 10, 0.1);
+      --border: rgba(14, 14, 14, 0.1);
+      --border-md: rgba(14, 14, 14, 0.18);
+      --radius: 14px;
+      --radius-sm: 8px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.875rem 2rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.875rem;
+      color: var(--white);
+      letter-spacing: -0.04em;
+    }
+
+    .nav-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      font-size: 0.8125rem !important;
+      font-weight: 500 !important;
+      text-decoration: none;
+    }
+
+    .nav-badge {
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--accent-lt);
+      color: var(--accent);
+      border: 1px solid rgba(232, 80, 10, 0.2);
+    }
+
+    /* ── HERO ─────────────────────────────────────────────────── */
+    .hero {
+      background: var(--ink);
+      padding: 4rem 2rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 80, 10, 0.15) 0%, transparent 70%);
+      top: -150px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-kicker {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      max-width: 600px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 1px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+
+    .stat {
+      padding: 1.25rem 1.5rem;
+      background: rgba(255, 255, 255, 0.04);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-lbl {
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 1.5px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.6);
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      font-weight: 400;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      color: var(--white);
+    }
+
+    /* ── SECTION BASE ─────────────────────────────────────────── */
+    .section {
+      padding: 4rem 2rem;
+    }
+
+    .section.alt {
+      background: var(--white);
+    }
+
+    .section-label {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 0.625rem;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      font-size: 0.9375rem;
+      color: var(--ink-3);
+      font-weight: 300;
+      max-width: 560px;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── VIRTUAL TOUR ─────────────────────────────────────────── */
+    .tour-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-md);
+      position: relative;
+      background: #000;
+    }
+
+    .tour-frame iframe {
+      display: block;
+    }
+
+    .tour-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.25rem;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .tour-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    .tour-bar-right {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+
+    /* ── GALLERY ──────────────────────────────────────────────── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: #ddd;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+
+    /* ── UNIT TABLE ───────────────────────────────────────────── */
+    .unit-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .unit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .unit-table thead {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .unit-table th {
+      padding: 0.875rem 1.25rem;
+      text-align: left;
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .unit-table td {
+      padding: 0.875rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+      vertical-align: middle;
+    }
+
+    .unit-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .unit-table tr:hover td {
+      background: var(--paper);
+    }
+
+    .unit-avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .avail-yes {
+      background: rgba(59, 109, 17, 0.1);
+      color: #27500A;
+    }
+
+    .avail-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .unit-price {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    /* ── CTA FOOTER ───────────────────────────────────────────── */
+    .cta-section {
+      background: var(--ink);
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      letter-spacing: -0.04em;
+      color: var(--white);
+      max-width: 560px;
+      margin: 0 auto 1rem;
+      line-height: 1.05;
+    }
+
+    .cta-sub {
+      font-size: 0.9375rem;
+      color: rgba(255, 255, 255, 0.4);
+      max-width: 400px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #25D366;
+      color: var(--white);
+      padding: 0.875rem 1.75rem;
+      border-radius: 100px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-vivid {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.2);
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+
+    .footer-vivid span {
+      color: var(--accent);
+      opacity: 0.5;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.6s all;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-top {
+        flex-direction: column;
+      }
+
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-logo-box">P</div>
+      <span class="nav-name">PAL'S Carwash & Cafe</span>
+      <span class="nav-badge">Sales Kit</span>
+    </div>
+    <div class="nav-links">
+      <a href="#tour">Virtual Tour</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#unit">Layanan</a>
+      <a href="#kontak" class="nav-cta">Hubungi Kami</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-kicker">Premium Carwash & Cafe · Surabaya</div>
+        <h1 class="hero-h1">PAL'S Carwash & Cafe</h1>
+        <p class="hero-tagline">Cuci mobil premium dengan teknologi terbaru sambil menikmati kopi terbaik di Surabaya
+          Barat.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-val">4.8</div>
+          <div class="stat-lbl">Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">24h</div>
+          <div class="stat-lbl">Security</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="https://wa.me/6285334260914?text=Halo+Pals+Carwash%2C+saya+tertarik+layanan+Anda" class="btn-primary"
+        target="_blank">
+        Reservasi Sekarang →
+      </a>
+      <a href="#tour" class="btn-ghost">Lihat Lokasi</a>
+    </div>
+  </div>
+
+  <section class="section alt fade-in" id="tour">
+    <div class="section-label">Virtual Tour 360°</div>
+    <h2 class="section-title">Visualisasi Lokasi Nyata</h2>
+    <p class="section-sub">Lihat fasilitas kami langsung dari layar ponsel Anda.</p>
+
+    <div class="tour-frame">
+      <iframe id="tour-main" name="PAL'S Carwash" src="https://tour.panoee.net/iframe/vivid-pals-carwash"
+        frameBorder="0" width="100%" height="520px" scrolling="no" allowvr="yes"
+        allow="vr; xr; accelerometer; gyroscope; autoplay;" loading="eager">
+      </iframe>
+      <div class="tour-bar">
+        <div class="tour-bar-left">
+          <div class="live-dot"></div>
+          <span>Virtual Tour Live · Interior Cafe & Lounge</span>
+        </div>
+        <div class="tour-bar-right">Powered by Vivid</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fade-in" id="unit">
+    <div class="section-label">Daftar Layanan</div>
+    <h2 class="section-title">Pilihan Paket Perawatan</h2>
+
+    <div class="unit-table-wrap">
+      <table class="unit-table">
+        <thead>
+          <tr>
+            <th>Jenis Paket</th>
+            <th>Durasi</th>
+            <th>Harga</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Regular Wash</strong></td>
+            <td>45 Menit</td>
+            <td><span class="unit-price">Rp 50.000</span></td>
+            <td><span class="unit-avail avail-yes"><span class="avail-dot"></span>Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>Premium Wax</strong></td>
+            <td>90 Menit</td>
+            <td><span class="unit-price">Rp 150.000</span></td>
+            <td><span class="unit-avail avail-yes"><span class="avail-dot"></span>Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>Full Detailing</strong></td>
+            <td>5-8 Jam</td>
+            <td><span class="unit-price">Mulai Rp 1.5jt</span></td>
+            <td><span class="unit-avail avail-yes"><span class="avail-dot"></span>Booking</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cta-section" id="kontak">
+    <h2 class="cta-h2">Kunjungi PAL'S Carwash Hari Ini</h2>
+    <p class="cta-sub">Temukan pengalaman mencuci mobil yang berbeda di Surabaya.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/6285334260914" class="btn-wa" target="_blank">Chat WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-copy">© 2025 PAL'S Carwash & Cafe.</span>
+    <a href="https://vivid.my.id" class="footer-vivid">Dibuat oleh Vivid<span>.</span></a>
+  </footer>
+
+  <script>
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".fade-in").forEach(function (el) { observer.observe(el); });
+  </script>
+
+</body>
+
+</html>
