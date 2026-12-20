@@ -1,5 +1,5 @@
 // Ambient hero for secondary pages: a waving field of dots that reacts to the pointer.
-import { createStage, trackPointer } from './util.js';
+import { createStage, trackPointer, onTheme } from './util.js';
 
 const vertex = /* glsl */`
   uniform float uTime; uniform vec2 uMouse; uniform float uPR; uniform float uSize;
@@ -18,14 +18,14 @@ const vertex = /* glsl */`
   }
 `;
 const fragment = /* glsl */`
-  uniform vec3 uA; uniform vec3 uB;
+  uniform vec3 uA; uniform vec3 uB; uniform float uLift; uniform float uAlpha;
   varying float vH; varying float vX;
   void main() {
     vec2 c = gl_PointCoord - 0.5;
     float a = smoothstep(0.5, 0.15, length(c));
     vec3 col = mix(uB, uA, smoothstep(-14.0, 14.0, vX));
-    col += vec3(0.25) * smoothstep(0.6, 1.6, vH);
-    gl_FragColor = vec4(col, a * (0.35 + smoothstep(-1.2, 1.4, vH) * 0.65));
+    col += vec3(uLift) * smoothstep(0.6, 1.6, vH);
+    gl_FragColor = vec4(col, a * uAlpha * (0.35 + smoothstep(-1.2, 1.4, vH) * 0.65));
   }
 `;
 
@@ -48,7 +48,17 @@ export default function init(el, { reduced }) {
     uniforms: {
       uTime: { value: 0 }, uMouse: { value: new THREE.Vector2(99, 99) }, uPR: { value: renderer.getPixelRatio() },
       uSize: { value: 40 }, uA: { value: new THREE.Color('#ff6a26') }, uB: { value: new THREE.Color('#5b86ff') },
+      uLift: { value: 0.25 }, uAlpha: { value: 1 },
     },
+  });
+  onTheme((t) => {
+    const light = t === 'light';
+    mat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    mat.uniforms.uA.value.set(light ? '#e8500a' : '#ff6a26');
+    mat.uniforms.uB.value.set(light ? '#2f5bea' : '#5b86ff');
+    mat.uniforms.uLift.value = light ? -0.15 : 0.25;
+    mat.uniforms.uAlpha.value = light ? 0.45 : 1;
+    mat.needsUpdate = true;
   });
   scene.add(new THREE.Points(geo, mat));
 

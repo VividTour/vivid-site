@@ -53,6 +53,28 @@ if (nav) {
   });
 }
 
+/* ── Theme (dark / light) ──────────────────── */
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+function applyTheme(t, save) {
+  root.dataset.theme = t;
+  if (themeMeta) themeMeta.content = t === 'light' ? '#f4f1ea' : '#08080a';
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => {
+    b.setAttribute('aria-label', t === 'light' ? b.dataset.labelDark : b.dataset.labelLight);
+    b.setAttribute('aria-pressed', String(t === 'light'));
+  });
+  if (save) { try { localStorage.setItem('vivid-theme', t); } catch { /* private mode */ } }
+  window.dispatchEvent(new CustomEvent('vivid:theme', { detail: t }));
+}
+applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark', false);
+document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+  applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light', true);
+}));
+// follow the system setting until the visitor picks one
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+  let saved = null; try { saved = localStorage.getItem('vivid-theme'); } catch { /* ignore */ }
+  if (!saved) applyTheme(e.matches ? 'light' : 'dark', false);
+});
+
 /* ── Cursor + magnetic + spotlight ─────────── */
 if (finePointer && !reduced) {
   const cur = document.createElement('div');

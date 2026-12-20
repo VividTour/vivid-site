@@ -1,6 +1,6 @@
 // Home: one particle cloud that morphs with scroll
 // galaxy (Vivid) → neural network (AI Solutions) → 360° sphere (virtual tour) → house (real estate)
-import { createStage, trackPointer, dotTexture } from './util.js';
+import { createStage, trackPointer, dotTexture, onTheme } from './util.js';
 
 const TAU = Math.PI * 2;
 const rnd = (a = 1) => (Math.random() * 2 - 1) * a;
@@ -145,13 +145,13 @@ const vertex = /* glsl */`
   }
 `;
 const fragment = /* glsl */`
-  uniform sampler2D uTex; uniform vec3 uA; uniform vec3 uB;
+  uniform sampler2D uTex; uniform vec3 uA; uniform vec3 uB; uniform vec3 uSpark; uniform float uAlpha;
   varying float vTint; varying float vAlpha; varying float vSpark;
   void main() {
     vec4 t = texture2D(uTex, gl_PointCoord);
     vec3 col = mix(uA, uB, vTint);
-    col = mix(col, vec3(1.0), vSpark * 0.75);
-    gl_FragColor = vec4(col, t.a * vAlpha * 0.55);
+    col = mix(col, uSpark, vSpark * 0.75);
+    gl_FragColor = vec4(col, t.a * vAlpha * uAlpha);
   }
 `;
 
@@ -183,7 +183,18 @@ export default function init(el, { reduced, ScrollTrigger }) {
       uSize: { value: isMobile ? 26 : 30 }, uPR: { value: renderer.getPixelRatio() },
       uTex: { value: dotTexture(THREE) },
       uA: { value: new THREE.Color('#ff6a26') }, uB: { value: new THREE.Color('#5b86ff') },
+      uSpark: { value: new THREE.Color('#ffffff') }, uAlpha: { value: 0.55 },
     },
+  });
+  // dark: glowing additive dots · light: solid ink-like dots
+  onTheme((t) => {
+    const light = t === 'light';
+    mat.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    mat.uniforms.uA.value.set(light ? '#e8500a' : '#ff6a26');
+    mat.uniforms.uB.value.set(light ? '#2f5bea' : '#5b86ff');
+    mat.uniforms.uSpark.value.set(light ? '#0e0e0e' : '#ffffff');
+    mat.uniforms.uAlpha.value = light ? 0.7 : 0.55;
+    mat.needsUpdate = true;
   });
   const points = new THREE.Points(geo, mat);
   const group = new THREE.Group();

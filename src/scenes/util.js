@@ -53,6 +53,12 @@ export function createStage(el, { alpha = true, antialias = true, fov = 45, near
   return stage;
 }
 
+/** Calls fn('dark' | 'light') now and whenever the site theme changes. */
+export function onTheme(fn) {
+  fn(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  window.addEventListener('vivid:theme', (e) => fn(e.detail));
+}
+
 /** Normalised pointer (-1..1) relative to the window, smoothed by the caller. */
 export function trackPointer() {
   const p = { x: 0, y: 0 };
